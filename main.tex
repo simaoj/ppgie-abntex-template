@@ -1,0 +1,140 @@
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+%	MODELO LaTeX PARA ELABORACAO DE TESES E DISSERTACOES DO PPGIE/UFRGS 
+%  --------------------------------------------------------------------
+%	Versão:	v1.0 (25/04/2022) - informações em README.md
+%
+%
+%	Creditos
+%   --------
+%
+%		Autor:	    José Pedro Schardosim Simão (josepedrosimao@gmail.com)
+
+%       Com base no template desenvolvido por:
+%                   Augusto Bopsin Borges (augusto.borges@ufrgs.br)
+%					Rodrigo Escolante Pereira (rodrigoescolante@gmail.com)
+%					Felipe Pinto da Motta Quevedo (00152604@ufrgs.br)
+%
+%
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+%	Instruções para incluir a ficha catalográfica
+%  ----------------------------------------------
+%
+%	Após defendido o trabalho se insere a ficha catalográfica. Para inserção
+%	siga os seguintes passos:
+%
+%	1) acesse: https://sabi.ufrgs.br/servicos/publicoBC/ficha.php
+%	2) preencha seus dados no site
+%	3) gere o arquivo pdf
+%	4) nomeioe-o como "ficha"
+%	5) e copie-o para a pasta /pre/
+%	6) deixe descomentado o comando \imprimirficha nos elementos pré-textuais
+%
+%
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+%	Opções da classe ppgie.cls
+%  ----------------------------
+%
+%		Essa classe utiliza como base a classe abnTex2.cls v-1.9.7 laurocesar
+% 		Copyright 2012-2018 by abnTeX2 group at https://www.abntex.net.br/ 
+%		
+%		Por padrao a classe ppgie.cls esta configurada para tese, dissertações e
+% 		qualificações com folha A4, tamanho de fonte 12pt e configuracao de impressao
+%		em apenas um lado da folha. Ao usuário, porém, estao disponiveis algumas 
+%		opções de configuração:
+%
+%		TIPO DE DOCUMENTO
+%			doutorado 	: opção para tese de doutorado
+%			qdoutorado 	: opção para qualificação de doutorado
+%
+%		LINHA DE PESQUISA
+%           ava : Ambientes Informatizados e Ensino a Distância
+%           ect : Paradigmas para a Pesquisa sobre o Ensino Científico e Tecnológico 
+%           ied : Interfaces Digitais em Educação, Arte, Linguagem e Cognição
+%
+%		IDIOMA
+%			pt			: português
+%			en			: inglês
+%			sp			: espanhol
+%
+%		Preencha o arquivo dados.tex com os teus dados.
+%
+\PassOptionsToPackage{portuguese}{babel} 
+\makeatletter
+\def\PackageError#1#2#3{\PackageWarning{#1}{#2}}
+\makeatother
+\documentclass[doutorado,ava,pt]{ppgie}
+\addbibresource{referencias.bib}
+
+%	
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% Preencha o arquivo dados.tex com os teus dados
+\input{dados}
+%
+% Carregando pacotes e macros adicionais definidas pelo usuário
+\input{pacotes_macros}
+%	
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+%
+% Iniciando o ambiente do documento
+
+\begin{document}
+
+
+%
+% Elementos pré-textuais
+\imprimircapa				% obrigatório
+\imprimirfolhaderosto		% obrigatório
+%\imprimirficha				% opcional após defesa
+%\imprimirerrata			% opcional
+%\imprimirfolhadeaprovacao	% obrigatório
+\imprimirdedicatoria		% opcional
+\imprimiragradecimentos		% opcional
+\imprimirepigrafe			% opcional
+\imprimirresumo				% obrigatório
+\imprimirabstract			% obrigatório
+\imprimirlistafiguras		% opcional
+\imprimirlistaquadros		% opcional
+\imprimirlistatabelas		% opcional
+\imprimirlistasiglas		% opcional
+\imprimirlistasimbolos		% opcional
+\imprimirsumario			% obrigatório
+%
+% Elementos textuais: capitulos
+\include{./chapters/1-introducao}
+\include{./chapters/2-fundamentacao}
+\include{./chapters/3-metodologia}
+\include{./chapters/4-resultados}
+\include{./chapters/5-conclusao}
+%
+% Carrega configuração dos elementos pós textuais
+\postextualconfig
+%
+% Imprimir referencias
+\nocite{*}
+\printbibliography[heading=bibintoc,title={Referências}]
+%
+% Imprimir apêndices
+% Comente os comandos abaixo na ausência de apendices
+\imprimircapaapendices
+\include{./pos/apeA}
+\include{./pos/apeB}
+
+%
+% Imprimir anexos
+% Comente os comandos abaixo na ausência de anexos
+\imprimircapaanexos
+\include{./pos/aneB}
+\include{./pos/aneC}
+%
+% Imprimir anexos em pdf: \imprimiranexopdf{nome do arquivo}{título do anexo}{primeirapagina}{proximaspaginas}
+% Comente oo comando abaixo para remover páginas com símbolos em latex
+%\imprimiranexopdf{./pos/latex_symbols}{Símbolos matemáticos}{1}{2-}
+%
+%
+\end{document}
+
