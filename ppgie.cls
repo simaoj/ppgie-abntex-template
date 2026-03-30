@@ -132,12 +132,19 @@
 	{Faltou a opção de classe referente ao tipo de documento: doutorado, mestrado, qdoutorado e qmestrado}{}}
 {}
 % 
+
+% Garante comandos de títulos de listas mesmo em caso de reconfiguração de idioma
+\providecommand{\txtlisttablename}{\renewcommand{\listtablename}{Lista de tabelas}}
+\providecommand{\txtlistfigurename}{\renewcommand{\listfigurename}{Lista de Figuras}}
+
+
 % Verifica se o \varlinha foi definido
 \@ifundefined{varlinha}
 {\ClassError{ppgie}
 	{Faltou a opção de classe referente a linha de pesquisa: ava, ect ou ied}{}}
 {}
 % 
+
 % Verifica se o \varlingua foi definido
 \@ifundefined{varlingua}
 {\ClassError{ppgie}
@@ -208,7 +215,6 @@
 \RequirePackage{floatrow}
 \RequirePackage{xurl}
 \RequirePackage{pgf-umlsd}
-\RequirePackage{tikz-uml}
 \usetikzlibrary{shapes,arrows,positioning,automata}
 \RequirePackage{svg}
 \RequirePackage{bibcop}
@@ -528,25 +534,25 @@
 		\OnehalfSpacing{Texto apresentado como requisito de \MakeTextLowercase{\imprimirtipotrabalho} na linha de pesquisa de \linhadepesquisa~do \ppg~da \imprimirinstituicao.}}
 	%
 	% Documento, curso e título
-	\if \vardoctype 0
+	\ifnum\vardoctype=0
 		\tipotrabalho{Tese de Doutorado}
 		\newcommand{\tipotrabalhocurto}{Tese}
 		\newcommand{\cursorealizado}{Doutorado em Informática na Educação}
 		\newcommand{\tituloobtido}{Doutor em Informática na Educação}
-	\else \if \vardoctype 2
+	\else \ifnum\vardoctype=2
 			\tipotrabalho{Projeto de Tese de Doutorado}
 			\newcommand{\tipotrabalhocurto}{Qualificação}
 			\newcommand{\cursorealizado}{Doutorado em Informática na Educação}
 			\newcommand{\tituloobtido}{Doutor em Informática na Educação}
-		\fi \fi \fi \fi
+		\fi \fi
 %
 % Definindo a linha de pesquisa
 
-\if \varlinha 0
+\ifnum\varlinha=0
 	\newcommand{\linhadepesquisa}{Ambientes Informatizados e Ensino a Distância}
-\else \if \varlinha 1
+\else \ifnum\varlinha=1
 		\newcommand{\linhadepesquisa}{Paradigmas para a Pesquisa sobre o Ensino Científico e Tecnológico}
-	\else \if \varlinha 2
+	\else \ifnum\varlinha=2
 			\newcommand{\linhadepesquisa}{Interfaces Digitais em Educação, Arte, Linguagem e Cognição}
 		\fi \fi
 	%
@@ -579,7 +585,8 @@
 		\fi}%
 	%	
 	%
-\else \if \varlingua 1
+\fi
+\else \ifnum\varlingua=1
 		%
 		% Seleciona a lingua
 		\selectlanguage{spanish}
@@ -638,24 +645,24 @@
 			\OnehalfSpacing{Texto apresentado como requisito de \MakeTextLowercase{\imprimirtipotrabalho} en el línea de investigación de \linhadepesquisa~del \ppg~de la \imprimirinstituicao.}}
 		%
 		% Documento, curso e título
-		\if \vardoctype 0
+		\ifnum\vardoctype=0
 			\tipotrabalho{Tesis de doctorado}
 			\newcommand{\tipotrabalhocurto}{Tesis}
 			\newcommand{\cursorealizado}{Doctorado en Informática en la Educación}
 			\newcommand{\tituloobtido}{Doctor en Informática en la Educación}
-		\else \if \vardoctype 2
+		\else \ifnum\vardoctype=2
 				\tipotrabalho{Proyecto de tesis doctoral}
 				\newcommand{\tipotrabalhocurto}{Calificación}
 				\newcommand{\cursorealizado}{Doctorado en Informática en la Educación}
 				\newcommand{\tituloobtido}{Doctor en Informática en la Educación}
-			\fi \fi \fi \fi
+			\fi \fi
 %
 % Definindo a linha de pesquisa
-\if \varlinha 0
+\ifnum\varlinha=0
 	\renewcommand{\linhadepesquisa}{Entornos Informatizados y Educación a Distancia}
-\else \if \varlinha 1
+\else \ifnum\varlinha=1
 		\newcommand{\linhadepesquisa}{Paradigmas para la Investigación en Educación Científica y Tecnológica}
-	\else \if \varlinha 2
+	\else \ifnum\varlinha=2
 			\newcommand{\linhadepesquisa}{Interfaces Digitales en Educación, Arte, Lenguaje y Cognición}
 		\fi \fi
 	%
@@ -685,7 +692,8 @@
 		\else
 			Citado #1 veces en las páginas #2.%
 		\fi}%
-\else \if \varlingua 2
+\fi
+\else \ifnum\varlingua=2
 		%
 		% Seleciona a lingua
 		\selectlanguage{english}
@@ -743,25 +751,25 @@
 			\OnehalfSpacing{Text presented as a requirement for \MakeTextLowercase{\imprimirtipotrabalho} in the field of \linhadepesquisa~of the \ppg~of the \imprimirinstituicao.}}
 		%
 		% Documento, curso e título
-		\if \vardoctype 0
+		\ifnum\vardoctype=0
 			\tipotrabalho{Doctoral Thesis}
 			\newcommand{\tipotrabalhocurto}{Thesis}
 			\newcommand{\cursorealizado}{Doctor of Informatics in Education}
 			\newcommand{\tituloobtido}{Doctor in Informatics in Education}
-		\else \if \vardoctype 2
+		\else \ifnum\vardoctype=2
 				\tipotrabalho{Doctoral thesis project}
 				\newcommand{\tipotrabalhocurto}{Qualification}
 				\newcommand{\cursorealizado}{Doctor of Informatics in Educatio}
 				\newcommand{\tituloobtido}{Doctor in Informatics in Educatio}
-			\fi \fi \fi \fi
+			\fi \fi
 %
 % Definindo a linha de pesquisa
 
-\if \varlinha 0
+\ifnum\varlinha=0
 	\renewcommand{\linhadepesquisa}{Computerized Environments and Distance Learning}
-\else \if \varlinha 1
+\else \ifnum\varlinha=1
 		\newcommand{\linhadepesquisa}{Paradigms for Research on Scientific and Technological Education}
-	\else \if \varlinha 2
+	\else \ifnum\varlinha=2
 			\newcommand{\linhadepesquisa}{Digital Interfaces in Education, Art, Language and Cognition}
 		\fi \fi
 	%
@@ -792,6 +800,8 @@
 			Citation #1 times in pages #2.%
 		\fi}%
 	%
+\fi
+\fi
 \fi
 %
 %
