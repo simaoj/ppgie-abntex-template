@@ -133,11 +133,6 @@
 {}
 % 
 
-% Garante comandos de títulos de listas mesmo em caso de reconfiguração de idioma
-\providecommand{\txtlisttablename}{\renewcommand{\listtablename}{Lista de tabelas}}
-\providecommand{\txtlistfigurename}{\renewcommand{\listfigurename}{Lista de Figuras}}
-
-
 % Verifica se o \varlinha foi definido
 \@ifundefined{varlinha}
 {\ClassError{ppgie}
@@ -220,6 +215,10 @@
 \RequirePackage{bibcop}
 \RequirePackage{tabularray}
 \UseTblrLibrary{booktabs}
+
+\providecommand{\backrefpagesname}{}
+\providecommand{\backref}{}
+\providecommand*{\backrefalt}[4]{}
 
 % Paginação: conta desde a 1ª página, mas só mostra a partir do 1º capítulo
 \RequirePackage{fancyhdr}
@@ -554,7 +553,7 @@
 		\newcommand{\linhadepesquisa}{Paradigmas para a Pesquisa sobre o Ensino Científico e Tecnológico}
 	\else \ifnum\varlinha=2
 			\newcommand{\linhadepesquisa}{Interfaces Digitais em Educação, Arte, Linguagem e Cognição}
-		\fi \fi
+		\fi \fi \fi
 	%
 	% Nome dos quatros e titulo da lista dos quadros
 	\renewcommand{\quadroname}{\MakeUppercase{Quadro}}
@@ -585,7 +584,6 @@
 		\fi}%
 	%	
 	%
-\fi
 \else \ifnum\varlingua=1
 		%
 		% Seleciona a lingua
@@ -664,7 +662,7 @@
 		\newcommand{\linhadepesquisa}{Paradigmas para la Investigación en Educación Científica y Tecnológica}
 	\else \ifnum\varlinha=2
 			\newcommand{\linhadepesquisa}{Interfaces Digitales en Educación, Arte, Lenguaje y Cognición}
-		\fi \fi
+		\fi \fi \fi
 	%
 	% Nome dos quatros e titulo da lista dos quadros
 	\renewcommand{\quadroname}{\MakeUppercase{Cuadro}}
@@ -692,7 +690,6 @@
 		\else
 			Citado #1 veces en las páginas #2.%
 		\fi}%
-\fi
 \else \ifnum\varlingua=2
 		%
 		% Seleciona a lingua
@@ -771,7 +768,7 @@
 		\newcommand{\linhadepesquisa}{Paradigms for Research on Scientific and Technological Education}
 	\else \ifnum\varlinha=2
 			\newcommand{\linhadepesquisa}{Digital Interfaces in Education, Art, Language and Cognition}
-		\fi \fi
+		\fi \fi \fi
 	%
 	% Nome dos quatros e titulo da lista dos quadros
 	\renewcommand{\quadroname}{\MakeUppercase{Chart}}
