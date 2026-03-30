@@ -1,4 +1,4 @@
-# Template de Tese/Dissertação (PPGIE/UFRGS)
+# Template de Tese e Projeto de Tese (PPGIE/UFRGS)
 
 Este repositório foi preparado como **template** LaTeX.
 
